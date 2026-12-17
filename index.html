@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Стратегия Тик Ток и Reels</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f6f7fb;
+            --surface: #ffffff;
+            --surface-2: #f0f2f7;
+            --text: #111318;
+            --text-muted: #6b7280;
+            --text-soft: #4b5563;
+            --accent: #e10600;
+            --accent-soft: #fff0ef;
+            --border: #e5e7eb;
+            --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
+            --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.06), 0 2px 6px rgba(16, 24, 40, 0.04);
+            --shadow-lg: 0 18px 40px rgba(16, 24, 40, 0.10), 0 6px 14px rgba(16, 24, 40, 0.05);
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ============ HERO ============ */
+        .hero {
+            position: relative;
+            padding: 88px 0 64px;
+            background:
+                radial-gradient(1200px 400px at 80% -10%, rgba(225, 6, 0, 0.10), transparent 60%),
+                radial-gradient(800px 300px at 0% 10%, rgba(99, 102, 241, 0.08), transparent 60%),
+                linear-gradient(180deg, #ffffff 0%, #f6f7fb 100%);
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(17, 19, 24, 0.035) 1px, transparent 1px);
+            background-size: 22px 22px;
+            pointer-events: none;
+            mask-image: linear-gradient(180deg, black 0%, transparent 85%);
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.78rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 8px 16px;
+            border-radius: 999px;
+            margin-bottom: 22px;
+            border: 1px solid rgba(225, 6, 0, 0.18);
+        }
+
+        .hero-badge::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 4px rgba(225, 6, 0, 0.15);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.3rem, 6.5vw, 4.2rem);
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .hero h1 .gradient {
+            background: linear-gradient(135deg, #e10600 0%, #ff5f52 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2.2vw, 1.18rem);
+            color: var(--text-soft);
+            max-width: 720px;
+            margin-bottom: 32px;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .hero-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 10px 18px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-soft);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hero-chip span.dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+        }
+
+        /* ============ SECTIONS ============ */
+        section {
+            padding: 72px 0;
+        }
+
+        section.alt {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-head {
+            max-width: 760px;
+            margin-bottom: 40px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+
+        h2 .accent {
+            color: var(--accent);
+        }
+
+        .lead {
+            font-size: clamp(1rem, 2vw, 1.1rem);
+            color: var(--text-soft);
+            margin-bottom: 16px;
+        }
+
+        /* ============ STATS ============ */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+            margin: 36px 0 28px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 26px 22px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: "";
+            position: absolute;
+            left: 0; top: 0;
+            width: 100%; height: 3px;
+            background: linear-gradient(90deg, var(--accent), #ff7a70);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(225, 6, 0, 0.25);
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .stat-number {
+            font-size: clamp(1.7rem, 4vw, 2.3rem);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            line-height: 1.1;
+        }
+
+        .stat-number.accent {
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        /* ============ PILOT CARD ============ */
+        .pilot-card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            margin-bottom: 36px;
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .pilot-card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .pilot-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 18px;
+            padding: 26px 30px;
+            background: linear-gradient(120deg, #ffffff 0%, #f7f8fc 100%);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .pilot-num {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            color: var(--accent);
+            line-height: 1;
+            min-width: 64px;
+        }
+
+        .pilot-info h3 {
+            font-size: clamp(1.25rem, 3vw, 1.6rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+        }
+
+        .pilot-body {
+            padding: 30px;
+        }
+
+        .pilot-body > p {
+            color: var(--text-soft);
+            margin-bottom: 18px;
+            font-size: 1rem;
+        }
+
+        .pilot-body strong {
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        /* ============ MEME ROW ============ */
+        .meme-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 22px;
+        }
+
+        @media (max-width: 680px) {
+            .meme-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .meme-item {
+            background: var(--bg);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .meme-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .meme-media {
+            position: relative;
+            background: var(--surface-2);
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+        }
+
+        .meme-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .meme-item:hover .meme-media img {
+            transform: scale(1.04);
+        }
+
+        .meme-caption {
+            padding: 18px 20px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .meme-caption p {
+            font-size: 0.92rem;
+            color: var(--text-soft);
+            margin: 0 0 12px;
+        }
+
+        .meme-caption strong {
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.86rem;
+            border-top: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        footer strong {
+            color: var(--text);
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 640px) {
+            .hero {
+                padding: 56px 0 44px;
+            }
+            section {
+                padding: 52px 0;
+            }
+            .pilot-header {
+                padding: 20px 22px;
+            }
+            .pilot-body {
+                padding: 22px;
+            }
+            .pilot-num {
+                min-width: 48px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+    <div class="container hero-inner">
+        <div class="hero-badge">Стратегия Тик Ток и Reels</div>
+        <h1>Стратегия Тик Ток и Reels: как официальные аккаунты F1 используют короткие вертикальные видео и мемы для привлечения молодой аудитории.</h1>
+    </div>
+</header>
+
+<!-- ============ ЧТО ТАКОЕ F1 ============ -->
+<section>
+    <div class="container">
+        <div class="section-head">
+            <h2>Что такое Формула-1?</h2>
+            <p class="lead">Формула-1 (Ф1, англ. Formula One, Formula 1, F1) — чемпионат мира по кольцевым автогонкам на автомобилях с открытыми колёсами, который проводится ежегодно и состоит из этапов, называемых Гран-при, в соответствии с техническими нормами, требованиями и правилами, установленными Международной автомобильной федерацией (ФИА, англ. FIA)</p>
+        </div>
+    </div>
+</section>
+
+<!-- ============ ЧТО ТАКОЕ FIA ============ -->
+<section class="alt">
+    <div class="container">
+        <div class="section-head">
+            <h2>Что такое FIA?</h2>
+            <p class="lead">Международная автомобильная федерация (ФИА) (фр. Fédération Internationale de l'Automobile (FIA)) — некоммерческая организация, основанная 20 июня 1904 года для представления интересов автомобильных организаций и владельцев автомобилей.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ============ КАК F1 СТАЛА ПОПУЛЯРНОЙ ============ -->
+<section>
+    <div class="container">
+        <div class="section-head">
+            <h2>Как Формула-1 стала популярной?</h2>
+            <p class="lead">В 2017-м компанию Formula One Group, занимающуюся продвижением серий Ф-1, приобрела американская медиакорпорация Liberty Media. Уже через год телеканал ESPN, который транслирует Формулу-1 в США, начал отчитываться о стремительном росте аудитории: в 2018 году за гонку в среднем набиралось 547 тыс. зрителей, в 2019-м – 672 тыс. человек, в 2021-м это число выросло уже до 949 тыс. зрителей. Гран-при Бахрейна в этом сезоне собрал среднюю аудиторию в 1 357 737 человек, Гран-при Саудовской Аравии – 1 445 291 зрителя.</p>
+            <p class="lead">Как только в профессиональных кругах заходит разговор о стремительном взлете интереса к Ф-1, наиболее часто звучит аргумент, что это всё благодаря сериалу «Formula 1: Drive to Survive», который уже четвёртый сезон выходит на Netflix и раскрывает пилотов с другой, человеческой, стороны, в красках показывает всю внутреннюю кухню паддока, а иногда даже придумывает драму там, где в реальности её нет.</p>
+            <p class="lead">Безусловно, сериал сыграл огромную роль, ног он был лишь частью долгосрочной стратегии по привлечению новой аудитории и увеличению лояльности текущих фанатов, но вот, что реально помогло F1 получить большую популярность:</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number accent">1.</div>
+                <div class="stat-label">Человеческое лицо. Появились социальные сети, как и самой Формулы, так и пилотов.</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number accent">2.</div>
+                <div class="stat-label">Хорошие партнеры. После подписания контракта со стриминговым сервисом, о Формуле стали больше узнавать и больше смотреть</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number accent">3.</div>
+                <div class="stat-label">Креативные команды. Маркетологи Ред Булла, веселье шоу с пилотами и смешные моменты из эфира сделали своей дело</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number accent">4.</div>
+                <div class="stat-label">Гибкость. Во время коронавируса пилоты вели прямые трансляции, где играли в симулятор гонок и общались с подписчиками</div>
+            </div>
+        </div>
+
+        <p class="lead">С 2018 года в Формуле-1 наблюдается неуклонный рост среднего количества зрителей на гонку в США: с полумиллиона в 2018 году до почти 1,5 млн в 2022 году. Увеличение на 47% только с 2021 года помогло стимулировать и финансовый успех. Согласно последним документам, выручка Formula One Group в первом квартале 2022 года составила $ 360 млн, что на 100% больше, чем за тот же период 2021 года.</p>
+
+        <p class="lead">Теперь рассмотрим, как же мемы или смешные завирусившиеся моменты помогли привлечь молодую аудиторию. Мы решили взять 5 наших любимых пилота и на их примере показать, что спорт может быть смешным и увлекательным для молодого поколения.</p>
+    </div>
+</section>
+
+<!-- ============ АНДРЕА КИМИ АНТОНЕЛЛИ ============ -->
+<section class="alt">
+    <div class="container">
+        <div class="pilot-card">
+            <div class="pilot-header">
+                <div class="pilot-num">Кими</div>
+                <div class="pilot-info">
+                    <h3>Андреа Кими Антонелли</h3>
+                </div>
+            </div>
+            <div class="pilot-body">
+                <p>Кими – сейчас самый юный пилот в паддоке, чемпион мира Формулы-1 2026 года и самый молодой чемпион Формулы-1 за всю историю (завоевал титул в возрасте 20 лет и 68 дней)</p>
+                <p>Кими веселый и активный парень, за свою карьеру в фандоме Ф-1 с ним появилось огромное множество мемов. Видео с его шутками на официальном канале команды Mercedes залетают на тысячи, а то и на миллионы просмотров. Из-за молодого возраста он быстрее и лучше понимает подростковые шутки и всегда на одной волне с ними.</p>
+                <p><strong>Смысл мема и зачем его скидывают</strong></p>
+
+                <div class="meme-row">
+                    <div class="meme-item">
+                        <div class="meme-media">
+                            <img src="kim-cinema.jpg" alt="На фото: гонщик Фоммулы-1 Кими Антонелли, а внизу фраза “absolute cinema”." loading="lazy">
+                        </div>
+                        <div class="meme-caption">
+                            <p><strong>На фото:</strong> гонщик Фоммулы-1 Кими Антонелли, а внизу фраза “absolute cinema”.</p>
+                            <p>Смысл мема простой: он означает, что видео/рисунок или ещё что-то творческое настолько красивое и шикарное, что выглядит как кино.</p>
+                            <p>Зачем его скидывают? Такой мем пишут в комментариях под красивым рисунком, эдитом или кавером, чтобы показать, насколько они хороши и достойны большой популярности.</p>
+                            <p>Популярность мема возросла из-за фанатов Ф1, тем более, такой мем можно отправлять не только в этом фантоме, но и в других.</p>
+                        </div>
+                    </div>
+
+                    <div class="meme-item">
+                        <div class="meme-media">
+                            <img src="kim-bow.jpg" alt="На фото изображен Кими Антонелли с милым бантиком на голове, а сзади него горящая машина." loading="lazy">
+                        </div>
+                        <div class="meme-caption">
+                            <p><strong>На фото изображен</strong> Кими Антонелли с милым бантиком на голове, а сзади него горящая машина.</p>
+                            <p>Смысл этого мема в иронии: даже если ситуация настолько изменилась в худшую сторону, человеку пока можно не тревожиться и откладывать ее на последний момент.</p>
+                            <p>Этот мем скидывают в комментарии, чтобы иронизировать инцидент и сказать, что в принципе не все так плохо, можно еще посидеть.</p>
+                            <p>Популярность возросла с помощью фанатов Ф1, как и в предыдущем меме, его можно использовать в любом фандоме.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ ШАРЛЬ ЛЕКЛЕР ============ -->
+<section>
+    <div class="container">
+        <div class="pilot-card">
+            <div class="pilot-header">
+                <div class="pilot-num">Шарль</div>
+                <div class="pilot-info">
+                    <h3>Шарль Леклер.</h3>
+                </div>
+            </div>
+            <div class="pilot-body">
+                <p>Шарль Леклер – моногасский автогонщик, пилот команды Формулы-1 «Феррари» (с 2019 года). В 2024 году он стал первым моногасским гонщиком, выигравшим домашний Гран-при Монако за всю его 93-летнюю историю.</p>
+                <p>Шарль активный позитивный человек, но в то же время, фанаты не разделяют его позиции из-за плохой стратегии команды и постоянный недочетов в болиде. Видео с мемами с ним залетают на миллионы просмотров и являются популярными долгие месяцы или даже годы.</p>
+
+                <div class="meme-row">
+                    <div class="meme-item">
+                        <div class="meme-media">
+                            <img src="leclerc-banana.jpg" alt="На фото: гонщик Формула-1 Шарль Леклер в костюме банана" loading="lazy">
+                        </div>
+                        <div class="meme-caption">
+                            <p><strong>На фото:</strong> гонщик Формула-1 Шарль Леклер в костюме банана</p>
+                            <p>Мем появился, когда Шарль вел стрим дома в 2020 и играл в Fortnite решил немного подурачиться и надел костюм банана. Свой перформанс он объяснил тем, что нужно максимально соответствовать игровому персонажу, у которого тоже был костюм банана</p>
+                            <p>Мем скидывают просто для того, чтобы посмеяться, без особой смысловой нагрузки и глубоких смыслов. В этом костюме Шарль выглядит очень мило и сразу хочется улыбнуться, и посмеяться</p>
+                            <p>Популярность выросла из-за своей милоты гонщика и его фразы: «Banana Leclerc»</p>
+                        </div>
+                    </div>
+
+                    <div class="meme-item">
+                        <div class="meme-media">
+                            <img src="leclerc-heart.jpg" alt="Шарль Леклер с сердечком из рук на розовом фоне" loading="lazy">
+                        </div>
+                        <div class="meme-caption">
+                            <p>Фото: Шарль Леклер с сердечком из рук на розовом фоне.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+    <div class="container">
+        <p><strong>Стратегия Тик Ток и Reels</strong></p>
+    </div>
+</footer>
+
+</body>
+</html>
